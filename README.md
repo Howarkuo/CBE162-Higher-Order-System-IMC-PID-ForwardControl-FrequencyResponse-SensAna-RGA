@@ -181,7 +181,21 @@ The phase expression is in radians; multiply by 180 divided by pi to convert to 
 
 ## Question 5(b) — Gain margin and maximum controller gain
 
-### 1. Open-loop and closed-loop transfer functions
+### 1. What is gain margin (GM)?
+
+**Gain margin is the factor by which the current positive controller gain can be multiplied to reach the relevant closed-loop stability boundary.** It measures relative stability: not merely whether the nominal system is stable, but how much gain increase it can tolerate.
+
+For example, if
+
+$$
+GM=5,
+$$
+
+the gain can be multiplied by 5 to reach the critical gain. The system must remain below that value for strict stability in this example.
+
+### 2. Why calculate gain margin at a phase angle of −180°?
+
+For a unity negative-feedback system, the open-loop and closed-loop transfer functions are related as follows.
 
 For unity negative feedback and a PI controller,
 
@@ -218,7 +232,7 @@ $$
 
 At a phase lag of 180 degrees, the additional sign inversion at the negative-feedback junction can reinforce the returning oscillation. Its amplitude decays, remains constant, or grows depending on the loop magnitude at the relevant phase crossover.
 
-### 2. What is a Bode diagram?
+### 3. What is a Bode diagram?
 
 A Bode diagram represents the frequency response of a transfer function using two plots with a common logarithmic frequency axis.
 
@@ -229,14 +243,11 @@ A Bode diagram represents the frequency response of a transfer function using tw
 
 The supplied diagram uses the actual amplitude ratio on a logarithmic scale, not decibels. The labels 10¹, 10⁰, 10⁻¹ and 10⁻² correspond to AR values of 10, 1, 0.1 and 0.01.
 
-![Question 5(b) supplied open-loop Bode diagram](Q5-bode-diagram.png)
-
-<img width="680" height="744" alt="Screenshot 2026-12-12 at 10 29 50 PM" src="https://github.com/user-attachments/assets/6db26a1f-11fb-4986-be39-9bba99da5abb" />
-
+![Question 5(b) supplied open-loop Bode diagram](figures/Q5-bode-diagram.png)
 
 *Figure 1. Supplied open-loop Bode diagram for Question 5(b), with nominal controller gain 1.*
 
-### 3. Read the phase crossover and amplitude ratio
+### 4. Read the phase crossover and amplitude ratio
 
 1. Start at **−180 degrees** on the lower phase plot.
 2. Find its intersection with the phase curve and read the corresponding frequency.
@@ -257,55 +268,192 @@ $$
 |G_{OL}(j\omega_{pc})|\approx0.2.
 $$
 
-### 4. Derive the gain margin
+### 5. Derive the gain margin from the frequency-response definition
 
-Increasing the positive controller gain by a factor of alpha, while keeping the PI integral time fixed, multiplies the magnitude of the open-loop transfer function without changing its phase.
-
-$$
-G_{OL,\text{new}}(j\omega)=\alpha G_{OL,\text{old}}(j\omega)
-$$
-
-At the phase crossover frequency, the nominal open-loop frequency response is approximately
+A complex-valued frequency response has rectangular and polar representations:
 
 $$
-G_{OL,\text{old}}(j\omega_{pc})=0.2e^{-j\pi}=-0.2.
+G_{OL}(j\omega)=a+jb=r e^{j\phi}.
 $$
 
-At the stability boundary,
+By definition,
 
 $$
-1+\alpha(-0.2)=0
+r=|G_{OL}(j\omega)|=AR_{OL}(\omega),
+\qquad
+\phi=\angle G_{OL}(j\omega).
+$$
+
+Therefore,
+
+$$
+\boxed{G_{OL}(j\omega)=AR_{OL}(\omega)e^{j\phi(\omega)}}
+$$
+
+From the supplied Bode diagram, the phase crossover occurs at approximately 0.6 rad/s, where the amplitude ratio is 0.2 and the phase is −180 degrees (−pi radians). Substituting these values into the polar representation,
+
+$$
+G_{OL}(j0.6)=0.2e^{j(-\pi)}.
+$$
+
+Using Euler's formula,
+
+$$
+e^{j\theta}=\cos\theta+j\sin\theta
 $$
 
 $$
-\boxed{GM=\alpha_{\text{critical}}=\frac{1}{|G_{OL}(j\omega_{pc})|}=\frac{1}{0.2}=5}
+e^{-j\pi}=\cos(-\pi)+j\sin(-\pi)=-1+j0=-1.
 $$
 
-The corresponding margin in decibels is
+Hence,
+
+$$
+\boxed{G_{OL}(j0.6)=0.2e^{-j\pi}=-0.2}
+$$
+
+At an oscillatory stability boundary, the open-loop response must reach the critical point:
+
+$$
+G_{OL,\text{critical}}(j\omega_{pc})=-1.
+$$
+
+The gain margin is the multiplication factor required to move the current response to this point:
+
+$$
+GM\,G_{OL,\text{current}}(j\omega_{pc})
+=G_{OL,\text{critical}}(j\omega_{pc})
+$$
+
+$$
+GM\times(-0.2)=-1
+$$
+
+$$
+\boxed{GM=\frac{-1}{-0.2}=\frac{1}{0.2}=5}
+$$
+
+More generally, at the phase crossover frequency,
+
+$$
+GM\,AR_{OL}(\omega_{pc})e^{-j\pi}=-1
+$$
+
+$$
+-GM\,AR_{OL}(\omega_{pc})=-1
+$$
+
+$$
+\boxed{GM=\frac{1}{AR_{OL}(\omega_{pc})}}
+$$
+
+**Geometrical meaning:** The current complex value is −0.2 on the negative real axis. The critical point is −1. Multiplying by a positive gain changes the distance from the origin without changing the direction (phase remains −180 degrees). A factor of 5 moves the point from −0.2 to −1.
+
+The corresponding gain margin in decibels is
 
 $$
 GM_{\text{dB}}=20\log_{10}(5)\approx13.98\ \text{dB}.
 $$
 
-### 5. Maximum percentage increase of controller gain
+### 6. Why does increasing controller gain increase AR?
 
-The original controller gain is 1. At the stability boundary,
-
-$$
-K_{c,\text{critical}}=GM\,K_{c,\text{original}}=5\times1=5.
-$$
+For the PI controller,
 
 $$
-\boxed{\text{Percentage increase}=\frac{5-1}{1}\times100\%=400\%}
+G_c(s)=K_c\left(1+\frac{1}{\tau_I s}\right).
 $$
 
-**Answer:** Based on the supplied Bode diagram, the controller gain can be increased by approximately 400% to reach the stability boundary. Strict stability requires staying below that critical gain, assuming the nominal closed loop is stable and this is the first destabilizing crossover.
+The open-loop frequency response is
 
-### 6. Bode stability criterion — lecture example
+$$
+G_{OL}(j\omega)=K_c\left(1+\frac{1}{j\omega\tau_I}\right)G_p(j\omega).
+$$
+
+Holding the integral time fixed and multiplying the positive controller gain by a factor of alpha gives
+
+$$
+K_{c,\text{new}}=\alpha K_{c,\text{current}},\qquad \alpha>0
+$$
+
+$$
+G_{OL,\text{new}}(j\omega)=\alpha G_{OL,\text{current}}(j\omega).
+$$
+
+By the magnitude and phase rules for complex multiplication,
+
+$$
+AR_{OL,\text{new}}(\omega)=\alpha AR_{OL,\text{current}}(\omega)
+$$
+
+$$
+\phi_{OL,\text{new}}(\omega)=\phi_{OL,\text{current}}(\omega).
+$$
+
+The phase crossover frequency therefore remains the same, while the magnitude curve shifts upward when the positive gain increases.
+
+Based on the supplied plot with nominal gain 1, the AR at the phase crossover is 0.2 times the new controller gain.
+
+| Controller gain | AR at phase crossover | Expected closed-loop condition |
+| ---: | ---: | --- |
+| 1 | 0.2 | Stable |
+| 2 | 0.4 | Stable |
+| 3 | 0.6 | Stable |
+| 4 | 0.8 | Stable |
+| 5 | 1.0 | Marginally stable |
+| 6 | 1.2 | Unstable |
+
+These are the expected conditions under the standard Bode stability criterion, assuming nominal closed-loop stability and that the reported crossover is the relevant destabilizing one.
+
+### 7. Gain margin versus percentage increase
+
+The two quantities are different: gain margin is a multiplication factor, whereas the percentage increase measures the additional gain relative to the original value.
+
+**Gain margin:**
+
+$$
+GM=\frac{K_{c,\text{critical}}}{K_{c,\text{current}}}=\frac{5}{1}=5
+$$
+
+**Critical controller gain:**
+
+$$
+K_{c,\text{critical}}=GM\,K_{c,\text{current}}=5\times1=5
+$$
+
+**Percentage increase:**
+
+$$
+\frac{K_{c,\text{critical}}-K_{c,\text{current}}}
+{K_{c,\text{current}}}\times100\%
+$$
+
+$$
+\boxed{\frac{5-1}{1}\times100\%=400\%}
+$$
+
+**Answer:** Based on the supplied Bode diagram, the controller gain can be increased by approximately 400% to reach the stability boundary. A strict stability requirement means staying below that critical gain.
+
+### 8. General formulas to remember
+
+$$
+\boxed{GM=\frac{1}{AR_{OL}(\omega_{pc})}}
+$$
+
+$$
+\boxed{K_{c,\text{critical}}=GM\,K_{c,\text{current}}}
+$$
+
+$$
+\boxed{\text{Percentage increase}=(GM-1)\times100\%}
+$$
+
+**Physical meaning:** Gain margin represents the remaining allowance for increasing the controller gain before negative feedback can no longer suppress oscillations at the critical frequency.
+
+### 9. Bode stability criterion — lecture example
 
 The lecture example illustrates why a gain change shifts the magnitude plot while retaining the same phase curve.
 
-![Lecture example of Bode stability criterion for three controller gains](bode-stability-example.png)
+![Lecture example of Bode stability criterion for three controller gains](figures/bode-stability-example.png)
 
 *Figure 2. Supplied lecture example of stable, marginally stable, and unstable cases.*
 
@@ -343,7 +491,7 @@ $$
 | 4 | 1 | Marginally stable |
 | 20 | 5 | Unstable |
 
-### 7. Gain margin versus phase margin
+### 10. Gain margin versus phase margin
 
 | | Gain margin (GM) | Phase margin (PM) |
 | --- | --- | --- |
