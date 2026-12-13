@@ -538,3 +538,259 @@ $$
 
 Consequently the stated process and standard PI controller cannot produce the plotted open-loop magnitude of 0.2 at 0.6 rad/s unless additional dynamics or scaling are present. For Question 5(b), use the provided plot as instructed; the 400% result is a plot-based answer, not an independently verified result from the stated model.
 
+---
+
+## Question 5(c) — Bonus: Phase margin and maximum additional time delay
+
+**Question:** Based on the supplied open-loop Bode diagram in Figure 1, determine how much additional time delay can be accommodated before the closed-loop system becomes unstable.
+
+### 1. What is phase margin (PM)?
+
+Phase margin is the amount of additional phase lag that a nominally stable feedback system can tolerate at its gain crossover frequency before reaching the relevant oscillatory stability boundary.
+
+Recall the closed-loop transfer function for unity negative feedback:
+
+$$
+G_{CL}(s)=\frac{G_{OL}(s)}{1+G_{OL}(s)}.
+$$
+
+At an oscillatory stability boundary,
+
+$$
+1+G_{OL}(j\omega)=0
+$$
+
+$$
+G_{OL}(j\omega)=-1=1e^{-j\pi}.
+$$
+
+The two critical conditions are therefore
+
+$$
+\boxed{|G_{OL}(j\omega)|=1,\qquad \angle G_{OL}(j\omega)=-180^\circ}
+$$
+
+For gain margin in Question 5(b), we start with the phase of −180 degrees and determine how much gain is required to make AR equal to 1. For phase margin in Question 5(c), we start with AR equal to 1 and determine how much additional phase lag is needed to reach −180 degrees.
+
+### 2. Read the gain crossover frequency from the Bode diagram
+
+Use the same Bode diagram in Figure 1, but read it in the opposite direction to Question 5(b):
+
+1. Start at AR = 1 (equivalent to 0 dB) on the upper magnitude plot.
+2. Identify the intersection with the magnitude curve.
+3. Read the corresponding gain crossover frequency.
+4. Move vertically downward to the phase plot to find the phase angle at that frequency.
+
+From the supplied diagram and solution,
+
+$$
+AR_{OL}(\omega_{gc})=1
+$$
+
+$$
+\boxed{\omega_{gc}\approx0.17\ \text{rad/s}}
+$$
+
+$$
+\boxed{\phi_{OL}(\omega_{gc})\approx-120^\circ}
+$$
+
+The gain crossover frequency is also denoted by omega_g in the answer sheet.
+
+### 3. Derive the phase margin
+
+Phase margin is the angular distance between the current phase and the critical phase of −180 degrees at the gain crossover frequency.
+
+$$
+PM=\phi_{OL}(\omega_{gc})-(-180^\circ)
+$$
+
+$$
+\boxed{PM=180^\circ+\phi_{OL}(\omega_{gc})}
+$$
+
+Substitute the value from the phase plot:
+
+$$
+PM=180^\circ+(-120^\circ)
+$$
+
+$$
+\boxed{PM=60^\circ}
+$$
+
+In radians,
+
+$$
+PM_{\text{rad}}=60^\circ\left(\frac{\pi}{180^\circ}\right)=\frac{\pi}{3}\ \text{rad}.
+$$
+
+The current loop has an amplitude ratio of 1 and a phase of −120 degrees. It can tolerate another 60 degrees of phase lag at this frequency before reaching −180 degrees.
+
+### 4. Why does adding time delay decrease phase margin?
+
+Let Delta theta denote an **additional** pure time delay in the feedback loop. Its transfer function is
+
+$$
+G_{\text{delay}}(s)=e^{-\Delta\theta s}.
+$$
+
+The new open-loop transfer function is
+
+$$
+G_{OL,\text{new}}(s)=G_{OL,\text{original}}(s)e^{-\Delta\theta s}.
+$$
+
+Substitute the sinusoidal frequency:
+
+$$
+G_{OL,\text{new}}(j\omega)
+=G_{OL,\text{original}}(j\omega)e^{-j\omega\Delta\theta}.
+$$
+
+Using Euler's formula,
+
+$$
+e^{-j\omega\Delta\theta}
+=\cos(\omega\Delta\theta)-j\sin(\omega\Delta\theta).
+$$
+
+Magnitude of the additional time delay:
+
+$$
+\left|e^{-j\omega\Delta\theta}\right|
+=\sqrt{\cos^2(\omega\Delta\theta)+\sin^2(\omega\Delta\theta)}
+=1.
+$$
+
+Phase angle of the additional time delay:
+
+$$
+\boxed{\phi_{\text{delay}}=-\omega\Delta\theta}
+$$
+
+Thus,
+
+$$
+AR_{OL,\text{new}}(\omega)=AR_{OL,\text{original}}(\omega)
+$$
+
+$$
+\phi_{OL,\text{new}}(\omega)
+=\phi_{OL,\text{original}}(\omega)-\omega\Delta\theta.
+$$
+
+Unlike a positive controller gain change, a pure time delay changes the phase without changing the magnitude. The gain crossover frequency remains unchanged because the magnitude plot is unchanged.
+
+### 5. Derive the maximum additional time delay
+
+This time the critical open-loop magnitude is already 1. At the gain crossover frequency, write the nominal complex frequency response in polar form:
+
+$$
+G_{OL,\text{original}}(j\omega_{gc})
+=1e^{j\phi_{OL}(\omega_{gc})}.
+$$
+
+Adding a time delay gives
+
+$$
+G_{OL,\text{new}}(j\omega_{gc})
+=e^{j[\phi_{OL}(\omega_{gc})-\omega_{gc}\Delta\theta]}.
+$$
+
+At the oscillatory stability boundary the new phase must reach −pi radians:
+
+$$
+\phi_{OL}(\omega_{gc})-\omega_{gc}\Delta\theta_{\max}=-\pi.
+$$
+
+Rearrange:
+
+$$
+\omega_{gc}\Delta\theta_{\max}
+=\pi+\phi_{OL}(\omega_{gc})
+=PM_{\text{rad}}.
+$$
+
+Therefore,
+
+$$
+\boxed{\Delta\theta_{\max}=\frac{PM_{\text{rad}}}{\omega_{gc}}}
+$$
+
+When the phase margin is expressed in degrees, convert it to radians before dividing:
+
+$$
+\boxed{\Delta\theta_{\max}
+=\frac{PM_{\text{deg}}\pi}{180\omega_{gc}}
+=\frac{PM_{\text{deg}}}{\omega_{gc}(180/\pi)}}
+$$
+
+### 6. Calculate the numerical result
+
+Using the values obtained from the Bode diagram,
+
+$$
+\Delta\theta_{\max}=\frac{60(\pi/180)}{0.17}
+$$
+
+$$
+=\frac{\pi/3}{0.17}=6.16\ \text{s}.
+$$
+
+$$
+\boxed{\Delta\theta_{\max}\approx6.2\ \text{s}}
+$$
+
+**Answer:** Based on the supplied Bode diagram, approximately 6.2 seconds of *additional* pure time delay can be accommodated to reach the stability boundary. Strict stability requires staying below the unrounded critical delay, under the usual nominal-stability and single relevant gain-crossover assumptions.
+
+The original process already contains 2 seconds of time delay. If the additional delay is placed in the same series loop, the corresponding total pure delay at the boundary is
+
+$$
+\theta_{\text{total,critical}}\approx2+6.16=8.16\ \text{s}.
+$$
+
+The bonus question's answer is the **additional delay margin**, not the total delay.
+
+**Notation correction:** The denominator of the delay-margin formula in the supplied solution appears to contain the phase angle evaluated at the gain crossover. The denominator must instead contain the **gain crossover angular frequency**, as derived above. This correct formula reproduces the reported numerical answer of 6.2 seconds.
+
+### 7. Physical meaning of phase margin and delay margin
+
+At the gain crossover frequency, the original loop magnitude is 1. The following table uses the nominal phase of −120 degrees and a gain crossover frequency of 0.17 rad/s.
+
+| Additional time delay (s) | Additional phase lag (deg) | New open-loop phase (deg) | Remaining phase margin (deg) |
+| ---: | ---: | ---: | ---: |
+| 0 | 0.0 | −120.0 | 60.0 |
+| 2 | 19.5 | −139.5 | 40.5 |
+| 4 | 39.0 | −159.0 | 21.0 |
+| 6 | 58.4 | −178.4 | 1.6 |
+| 6.16 (approx.) | 60.0 | −180.0 | 0.0 |
+| 7 | 68.2 | −188.2 | −8.2 |
+
+As additional delay increases, the phase curve moves downward by an amount proportional to angular frequency. The magnitude curve remains the same. At a delay of approximately 6.16 seconds, the two critical conditions occur at the same frequency: AR = 1 and phase = −180 degrees.
+
+### 8. Summary of Questions 5(b) and 5(c)
+
+| Quantity | Gain margin — 5(b) | Phase/delay margin — 5(c) |
+| --- | --- | --- |
+| Start from | Phase = −180° | AR = 1 |
+| Crossover frequency (rad/s) | 0.6 | 0.17 |
+| Read from other plot | AR = 0.2 | Phase = −120° |
+| Margin | GM = 5 | PM = 60° |
+| Physical result | Gain can increase by 400% to the boundary | Additional delay can increase by about 6.2 s to the boundary |
+
+$$
+\boxed{GM=\frac{1}{AR_{OL}(\omega_{pc})}}
+$$
+
+$$
+\boxed{PM=180^\circ+\phi_{OL}(\omega_{gc})}
+$$
+
+$$
+\boxed{\Delta\theta_{\max}=\frac{PM_{\text{rad}}}{\omega_{gc}}}
+$$
+
+Both answers are derived from the same critical point of the open-loop frequency response. The supplied plot values are used as instructed; the model-versus-plot discrepancy noted in Question 5(b) also applies to the bonus problem's numerical results. If there are multiple relevant unity-gain crossovers, the first destabilizing delay must be determined using a full stability assessment.
+
+
