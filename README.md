@@ -231,6 +231,9 @@ The supplied diagram uses the actual amplitude ratio on a logarithmic scale, not
 
 ![Question 5(b) supplied open-loop Bode diagram](Q5-bode-diagram.png)
 
+<img width="680" height="744" alt="Screenshot 2026-12-12 at 10 29 50 PM" src="https://github.com/user-attachments/assets/6db26a1f-11fb-4986-be39-9bba99da5abb" />
+
+
 *Figure 1. Supplied open-loop Bode diagram for Question 5(b), with nominal controller gain 1.*
 
 ### 3. Read the phase crossover and amplitude ratio
