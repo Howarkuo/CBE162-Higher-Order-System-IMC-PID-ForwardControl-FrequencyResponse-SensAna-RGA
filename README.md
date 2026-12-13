@@ -7,6 +7,9 @@
 
 ## Problem 5: Frequency Response and Bode Stability Criterion
 
+<img width="590" height="260" alt="Screenshot 2026-12-13 at 12 19 37 AM" src="https://github.com/user-attachments/assets/2ac692ca-4209-4c71-9c2e-ba3f9fd1ee3d" />
+
+
 Consider the process transfer function
 
 $$
@@ -147,6 +150,9 @@ e^{-2j\omega}=\cos(-2\omega)+j\sin(-2\omega)
 =\cos(2\omega)-j\sin(2\omega)
 $$
 
+<img width="590" height="355" alt="Screenshot 2026-12-13 at 12 20 03 AM" src="https://github.com/user-attachments/assets/dffd9d94-cf8d-401f-9610-1f7caef64912" />
+
+
 Cosine is even and sine is odd. Therefore,
 
 $$
@@ -244,6 +250,9 @@ A Bode diagram represents the frequency response of a transfer function using tw
 The supplied diagram uses the actual amplitude ratio on a logarithmic scale, not decibels. The labels 10¹, 10⁰, 10⁻¹ and 10⁻² correspond to AR values of 10, 1, 0.1 and 0.01.
 
 ![Question 5(b) supplied open-loop Bode diagram](Q5-bode-diagram.png)
+
+<img width="577" height="710" alt="Screenshot 2026-12-13 at 12 18 50 AM" src="https://github.com/user-attachments/assets/68562842-9497-41af-9b95-6e94efbb46b6" />
+
 
 *Figure 1. Supplied open-loop Bode diagram for Question 5(b), with nominal controller gain 1.*
 
@@ -490,6 +499,9 @@ $$
 | 1 | 0.25 | Stable |
 | 4 | 1 | Marginally stable |
 | 20 | 5 | Unstable |
+
+<img width="593" height="332" alt="Screenshot 2026-12-13 at 12 19 08 AM" src="https://github.com/user-attachments/assets/1092257c-7964-4030-b543-ddbbfd3ca068" />
+
 
 ### 10. Gain margin versus phase margin
 
