@@ -229,7 +229,7 @@ A Bode diagram represents the frequency response of a transfer function using tw
 
 The supplied diagram uses the actual amplitude ratio on a logarithmic scale, not decibels. The labels 10¹, 10⁰, 10⁻¹ and 10⁻² correspond to AR values of 10, 1, 0.1 and 0.01.
 
-![Question 5(b) supplied open-loop Bode diagram](figures/Q5-bode-diagram.png)
+![Question 5(b) supplied open-loop Bode diagram](Q5-bode-diagram.png)
 
 *Figure 1. Supplied open-loop Bode diagram for Question 5(b), with nominal controller gain 1.*
 
@@ -302,7 +302,7 @@ $$
 
 The lecture example illustrates why a gain change shifts the magnitude plot while retaining the same phase curve.
 
-![Lecture example of Bode stability criterion for three controller gains](figures/bode-stability-example.png)
+![Lecture example of Bode stability criterion for three controller gains](bode-stability-example.png)
 
 *Figure 2. Supplied lecture example of stable, marginally stable, and unstable cases.*
 
