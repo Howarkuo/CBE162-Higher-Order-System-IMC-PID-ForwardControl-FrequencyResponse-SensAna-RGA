@@ -793,4 +793,327 @@ $$
 
 Both answers are derived from the same critical point of the open-loop frequency response. The supplied plot values are used as instructed; the model-versus-plot discrepancy noted in Question 5(b) also applies to the bonus problem's numerical results. If there are multiple relevant unity-gain crossovers, the first destabilizing delay must be determined using a full stability assessment.
 
+# Two mixing tanks with recycle
+
+<img width="581" height="511" alt="Screenshot 2026-12-13 at 5 46 33 PM" src="https://github.com/user-attachments/assets/3a1a598c-0d06-4dde-a37b-d7bb7805f36d" />
+<img width="1152" height="864" alt="image" src="https://github.com/user-attachments/assets/8541a68e-f4e8-40eb-bb04-de0b8a0e269b" />
+
+
+Two perfectly mixed tanks operate at constant volumes. Fresh feed with volumetric flow $F_0$ and species concentration $C_0$ enters Tank 1. Tank 1 sends liquid to Tank 2, where the species is consumed by a first-order reaction. Tank 2 recycles liquid to Tank 1 at flow $F_r$ and discharges the remaining liquid as product.
+
+| Part | Task |
+| --- | --- |
+| (a) | Derive the balances and obtain the numerical linear state-space model. |
+| (b) | Derive the four input-to-output transfer functions and assemble the process transfer matrix. |
+| (c) | Calculate the steady-state gain matrix and RGA, then recommend two feedback pairings. |
+
+## (a) Balances and linear state-space model
+
+### Overall balances determine the stream flows
+
+Assume constant liquid density and **constant volume in each tank individually**. The level balances therefore require total inflow to equal total outflow for each tank. Assume the reaction consumes the tracked species without changing the bulk liquid volume. Perfect mixing makes each outlet concentration equal to the concentration in its source tank. In this model the stream flows adjust to satisfy the level balances as $F_r$ changes.
+
+Let $F_{12}$ be the intertank flow and $F_p$ the product flow. Then
+
+$$
+\begin{aligned}
+\frac{dV_1}{dt}&=F_0+F_r-F_{12}=0
+&\Longrightarrow\quad F_{12}&=F_0+F_r,\\
+\frac{dV_2}{dt}&=F_{12}-F_r-F_p=0
+&\Longrightarrow\quad F_p&=F_{12}-F_r=F_0.
+\end{aligned}
+$$
+
+### Species balances give the concentration dynamics
+
+The species inventory in tank $i$ is $V_iC_i$. The product rule gives
+
+$$
+\frac{d(V_iC_i)}{dt}
+=V_i\frac{dC_i}{dt}+C_i\underbrace{\frac{dV_i}{dt}}_{0}
+=V_i\frac{dC_i}{dt}.
+$$
+
+Thus zero **volume** accumulation still allows **species** accumulation. Each stream contributes a species mass rate $FC$, with units of mass per time. The first-order reaction removes species from Tank 2 at rate $kV_2C_2$.
+
+| Tank | Species inflow | Species outflow | Reaction consumption |
+| --- | --- | --- | --- |
+| 1 | $F_0C_0+F_rC_2$ | $(F_0+F_r)C_1$ | 0 |
+| 2 | $(F_0+F_r)C_1$ | $F_0C_2+F_rC_2$ | $kV_2C_2$ |
+
+$$
+\begin{aligned}
+V_1\frac{dC_1}{dt}&=F_0C_0+F_rC_2-(F_0+F_r)C_1,\\
+V_2\frac{dC_2}{dt}&=(F_0+F_r)C_1-(F_0+F_r+kV_2)C_2.
+\end{aligned}
+$$
+
+The states and measured outputs are $C_1$ and $C_2$. The manipulated variables (MVs) are $C_0$ and $F_r$. Treat $F_0$, $k$, $V_1$, and $V_2$ as fixed. Divide each balance by its tank volume and call the resulting right-hand sides $f_1(C_1,C_2,C_0,F_r)$ and $f_2(C_1,C_2,C_0,F_r)$.
+
+### Solve for the operating point
+
+Use $V_1=10$, $V_2=5$, $F_0=2$, $\bar F_r=2$, $k=0.3$, and $\bar C_0=10$, with bars denoting nominal steady-state values. Set both accumulation terms to zero and add the balances. The intertank and recycle streams cancel, leaving
+
+$$
+0=F_0\bar C_0-(F_0+kV_2)\bar C_2
+\quad\Longrightarrow\quad
+\bar C_2=\frac{2(10)}{2+0.3(5)}=\frac{40}{7}.
+$$
+
+Substitute into Tank 1's steady-state equation:
+
+$$
+\bar C_1=\frac{F_0\bar C_0+\bar F_r\bar C_2}{F_0+\bar F_r}
+=\frac{55}{7}.
+$$
+
+### Linearize around the operating point
+
+Use $x_1=\Delta C_1$, $x_2=\Delta C_2$, $u_1=\Delta C_0$, and $u_2=\Delta F_r$, where every deviation equals the actual value minus its nominal value. Since $\bar C_i$ is constant, $d\Delta C_i/dt=dC_i/dt$. Write $z=(C_1,C_2,C_0,F_r)$ and $\bar z=(\bar C_1,\bar C_2,\bar C_0,\bar F_r)$.
+
+$$
+\begin{aligned}
+\dot x_1 &= \frac{dC_1}{dt}=f_1(z)\\
+&\approx \underbrace{f_1(\bar z)}_{0}
++\left.\frac{\partial f_1}{\partial C_1}\right|_{\bar z}x_1
++\left.\frac{\partial f_1}{\partial C_2}\right|_{\bar z}x_2
++\left.\frac{\partial f_1}{\partial C_0}\right|_{\bar z}u_1
++\left.\frac{\partial f_1}{\partial F_r}\right|_{\bar z}u_2 .
+\end{aligned}
+$$
+
+Use the same expansion for $\dot x_2=f_2(z)$. In Tank 1, $F_r$ appears as $F_r(C_2-C_1)/V_1$. When taking the partial derivative with respect to $F_r$, hold both concentrations fixed. This gives $(\bar C_2-\bar C_1)/V_1$ at the operating point. Expanding that product directly would also give $u_2(x_2-x_1)/V_1$, which is second order and is dropped. Tank 2 has the opposite concentration difference in its $F_r$ term.
+
+The complete first-order model is
+
+$$
+\begin{aligned}
+\dot x_1
+&=-\frac{F_0+\bar F_r}{V_1}x_1+\frac{\bar F_r}{V_1}x_2
++\frac{F_0}{V_1}u_1+\frac{\bar C_2-\bar C_1}{V_1}u_2,\\
+\dot x_2
+&=\frac{F_0+\bar F_r}{V_2}x_1-\frac{F_0+\bar F_r+kV_2}{V_2}x_2
++0u_1+\frac{\bar C_1-\bar C_2}{V_2}u_2.
+\end{aligned}
+$$
+
+In matrix form,
+
+$$
+\begin{aligned}
+\mathbf x&=\begin{bmatrix}\Delta C_1\\\Delta C_2\end{bmatrix},
+&
+\mathbf u&=\begin{bmatrix}\Delta C_0\\\Delta F_r\end{bmatrix},\\
+\dot{\mathbf x}&=\mathbf A\mathbf x+\mathbf B\mathbf u,
+&
+\mathbf y&=\begin{bmatrix}x_1\\x_2\end{bmatrix}=\mathbf C\mathbf x+\mathbf D\mathbf u.
+\end{aligned}
+$$
+
+$$
+\mathbf A=\begin{bmatrix}-0.4&0.2\\0.8&-1.1\end{bmatrix},
+\qquad
+\mathbf B=\begin{bmatrix}0.2&-3/14\\0&3/7\end{bmatrix},
+\qquad
+\mathbf C=\begin{bmatrix}1&0\\0&1\end{bmatrix},
+\qquad
+\mathbf D=\begin{bmatrix}0&0\\0&0\end{bmatrix}.
+$$
+
+For example, the recycle column of $\mathbf B$ comes from $(40/7-55/7)/10=-3/14$ and $(55/7-40/7)/5=3/7$. Both concentrations are measured directly, so $\mathbf C=\mathbf I$. A flow or feed change first affects the rates of concentration change, so there is no direct input-to-measurement term and $\mathbf D=\mathbf 0$.
+
+## (b) Transfer functions and the process transfer matrix
+
+Let $\mathbf X(s)$, $\mathbf U(s)$, and $\mathbf Y(s)$ be the Laplace transforms of the state, input, and output **deviations**. For transfer functions, start at the nominal steady state so $\mathbf x(0)=\mathbf 0$.
+
+$$
+\begin{aligned}
+s\mathbf X(s)&=\mathbf A\mathbf X(s)+\mathbf B\mathbf U(s),\\
+(s\mathbf I-\mathbf A)\mathbf X(s)&=\mathbf B\mathbf U(s),\\
+\mathbf Y(s)&=\big[\mathbf C(s\mathbf I-\mathbf A)^{-1}\mathbf B+\mathbf D\big]\mathbf U(s)
+=\mathbf G_p(s)\mathbf U(s).
+\end{aligned}
+$$
+
+Here $\mathbf Y(s)=\mathbf X(s)$ and $\mathbf G_p(s)=(s\mathbf I-\mathbf A)^{-1}\mathbf B$. First compute
+
+$$
+s\mathbf I-\mathbf A=\begin{bmatrix}
+s+2/5 & -1/5\\
+-4/5 & s+11/10
+\end{bmatrix},\qquad
+d(s)=\det(s\mathbf I-\mathbf A)
+=(s+2/5)(s+11/10)-4/25=s^2+\frac32s+\frac7{25}.
+$$
+
+Swap the diagonal entries, flip the signs of the off-diagonal entries, and divide by $d(s)$. Multiplying the resulting inverse by $\mathbf B$ gives
+
+$$
+\begin{aligned}
+\mathbf G_p(s)
+&=\frac1{d(s)}
+\begin{bmatrix}s+11/10&1/5\\4/5&s+2/5\end{bmatrix}
+\begin{bmatrix}1/5&-3/14\\0&3/7\end{bmatrix}\\
+&=\frac1{d(s)}\begin{bmatrix}
+s/5+11/50&-3s/14-3/20\\
+4/25&3s/7
+\end{bmatrix}.
+\end{aligned}
+$$
+
+For example, the bottom-right numerator is $(4/5)(-3/14)+(s+2/5)(3/7)=3s/7$. The constant terms cancel. Multiply numerator and denominator by 50 to obtain the form shown in the solution.
+
+$$
+\boxed{
+\underbrace{\begin{bmatrix}\widetilde C_1(s)\\\widetilde C_2(s)\end{bmatrix}}_{\mathbf Y(s)=\mathbf X(s)}
+=
+\underbrace{\frac{1}{50s^2+75s+14}
+\begin{bmatrix}10s+11&-\frac{75}{7}s-\frac{15}{2}\\8&\frac{150}{7}s\end{bmatrix}}_{\mathbf G_p(s)}
+\underbrace{\begin{bmatrix}\widetilde C_0(s)\\\widetilde F_r(s)\end{bmatrix}}_{\mathbf U(s)}
+}
+$$
+
+The tilde denotes the Laplace-transformed deviation here. With $P(s)=50s^2+75s+14$, the four entries are listed below. For each ratio, set the *other* input deviation to zero.
+
+| Output | From $C_0$ with $\Delta F_r=0$ | From $F_r$ with $\Delta C_0=0$ |
+| --- | --- | --- |
+| $C_1$ | $G_{11}=(10s+11)/P(s)$ | $G_{12}=(-75s/7-15/2)/P(s)$ |
+| $C_2$ | $G_{21}=8/P(s)$ | $G_{22}=(150s/7)/P(s)$ |
+
+The dimensions are $(2\times2)(2\times1)=2\times1$. Each entry has units of its row's output divided by its column's input. In the supplied solution, equation (16) lists $P(s)$ as the determinant. The determinant is $d(s)$, and $P(s)=50d(s)$. The boxed transfer matrix is correct.
+
+## (c) Steady-state gain, RGA, and controller pairing
+
+### Calculate the steady-state gain matrix
+
+A steady-state gain is the final output change per unit input step, with the other input fixed. For one channel, an input step of size $\alpha$ gives $Y_i(s)=G_{ij}(s)\alpha/s$. The model's poles lie in the left half-plane, so the final value theorem gives
+
+$$
+\Delta y_{i,\infty}
+=\lim_{s\to0}sY_i(s)=G_{ij}(0)\alpha.
+$$
+
+Evaluate the whole matrix at $s=0$:
+
+$$
+\mathbf K=\mathbf G_p(0)
+=\frac1{14}\begin{bmatrix}11&-15/2\\8&0\end{bmatrix}
+=\begin{bmatrix}11/14&-15/28\\4/7&0\end{bmatrix}.
+$$
+
+Rows are output concentrations $(C_1,C_2)$ and columns are inputs $(C_0,F_r)$. In particular, $K_{22}=0$. Adding the two steady-state balances explains the zero directly:
+
+$$
+C_{2,\mathrm{ss}}=\frac{F_0 C_0}{F_0+kV_2}.
+$$
+
+The internal recycle cancels from the overall balance. For fixed $C_0$, a sustained recycle change can move $C_2$ during the transient, with zero final change.
+
+### Derive the relative gain array
+
+For a candidate pair $u_j\to y_i$, compare two experiments using the same small step in $u_j$:
+
+- **Other loop open.** Hold the other manipulated input fixed and let its output respond freely.
+- **Other loop closed.** Use feedback to adjust the other input as needed to return its output to its setpoint. The RGA assumes ideal steady-state regulation of that output.
+
+The open-loop gain is $K_{ij}$ from $\Delta\mathbf y=\mathbf K\Delta\mathbf u$. To find the constrained gain, write $\Delta\mathbf u=\mathbf K^{-1}\Delta\mathbf y$ and hold the other output deviation at zero. Then $\Delta u_j=(\mathbf K^{-1})_{ji}\Delta y_i$. When the reciprocal is defined, the constrained gain is $1/(\mathbf K^{-1})_{ji}$. The ratio gives the RGA formula:
+
+$$
+\lambda_{ij}
+=\frac{g_{ij,\mathrm{open}}}{g_{ij,\mathrm{constrained}}}
+=K_{ij}(\mathbf K^{-1})_{ji},
+\qquad
+\boldsymbol\Lambda=\mathbf K\circ(\mathbf K^{-1})^{\mathsf T}.
+$$
+
+The symbol $\circ$ denotes entry-by-entry multiplication. In this case $\det(\mathbf K)=15/49$, so the inverse exists and is
+
+$$
+\mathbf K^{-1}
+=\frac{49}{15}
+\begin{bmatrix}0&15/28\\-4/7&11/14\end{bmatrix}
+=\begin{bmatrix}0&7/4\\-28/15&77/30\end{bmatrix}.
+$$
+
+Therefore,
+
+$$
+\boldsymbol\Lambda=
+\begin{bmatrix}11/14&-15/28\\4/7&0\end{bmatrix}
+\circ
+\begin{bmatrix}0&-28/15\\7/4&77/30\end{bmatrix}
+=
+\boxed{\begin{bmatrix}0&1\\1&0\end{bmatrix}}.
+$$
+
+### Work through the case of recycle flow controlling Tank 1 concentration
+
+Study $F_r\to C_1$, so the *other* loop is the $C_2$ controller that adjusts $C_0$. The steady-state deviation equations are
+
+$$
+\Delta C_{1,\mathrm{ss}}=\frac{11}{14}\Delta C_0-\frac{15}{28}\Delta F_r,
+\qquad
+\Delta C_{2,\mathrm{ss}}=\frac47\Delta C_0.
+$$
+
+| Experiment | Steady-state condition | Gain from $F_r$ to $C_1$ |
+| --- | --- | --- |
+| Other loop open | Keep $\Delta C_0=0$ by holding the feed concentration fixed. | $-15/28$ |
+| Other loop closed | Require $\Delta C_{2,\mathrm{ss}}=0$. The second equation gives $\Delta C_0=0$ as the required final adjustment. | $-15/28$ |
+
+Thus $\lambda_{12}=(-15/28)/(-15/28)=1$. The negative process gain means increasing recycle lowers the final $C_1$. The positive **relative** gain of 1 means that closing the other loop preserves that sign and magnitude at steady state. For the other recommended pair, $C_0\to C_2$, the $C_1$ controller can adjust $F_r$ to hold $C_1$ at setpoint. The final gain to $C_2$ stays at $4/7$ because $F_r$ drops out of the second steady-state equation.
+
+```python
+import control as ct
+import matplotlib.pyplot as plt
+import numpy as np
+
+# Rows: outputs C1, C2. Columns: inputs C0, Fr.
+den = [50, 75, 14]
+G = [
+    [ct.tf([10, 11], den), ct.tf([-75 / 7, -15 / 2], den)],
+    [ct.tf([8], den),      ct.tf([150 / 7, 0], den)],
+]
+
+inputs = [r"$C_0$", r"$F_r$"]
+outputs = [r"$C_1$", r"$C_2$"]
+t = np.linspace(0, 30, 600)
+
+fig, axes = plt.subplots(2, 2, figsize=(10, 6), sharex=True)
+
+for i in range(2):
+    for j in range(2):
+        ax = axes[i, j]
+        time, response = ct.step_response(G[i][j], T=t)
+        gain = float(ct.dcgain(G[i][j]))
+
+        ax.plot(time, response, label="Unit-step response")
+        ax.axhline(gain, color="gray", linestyle="--",
+                   label=f"Final value = {gain:.3f}")
+        ax.set_title(f"{inputs[j]} → {outputs[i]}")
+        ax.set_ylabel(f"Deviation in {outputs[i]}")
+        ax.grid(alpha=0.25)
+        ax.legend()
+
+fig.supxlabel("Time (model time units)")
+fig.suptitle("Two-tank open-loop step responses")
+fig.tight_layout()
+plt.show()
+```
+
+### Recommendation
+
+| Controller | Measures | Adjusts |
+| --- | --- | --- |
+| $C_1$ controller | $C_1$ | Recycle flow $F_r$ |
+| $C_2$ controller | $C_2$ | Feed concentration $C_0$ |
+
+Both selected RGA entries are 1. The diagonal assignment would ask $F_r$ to regulate $C_2$, even though that channel has zero steady-state gain. The recommended loops can still interact during transients. For instance, a recycle step can temporarily move $C_2$ because $G_{22}(s)$ is nonzero for nonzero $s$. Use the full $\mathbf G_p(s)$ to assess those interactions.
+
+<img width="960" height="579" alt="Screenshot 2026-12-13 at 5 52 30 PM" src="https://github.com/user-attachments/assets/9b440943-818a-4166-87b3-c2cc9cd72e81" />
+
+<img width="688" height="447" alt="Screenshot 2026-12-13 at 5 53 29 PM" src="https://github.com/user-attachments/assets/9dc7eac1-9e9a-4e8c-a9f0-2c5266d42251" />
+
+
+
 
