@@ -966,8 +966,7 @@ For example, the bottom-right numerator is $(4/5)(-3/14)+(s+2/5)(3/7)=3s/7$. The
 $$
 \boxed{
 \underbrace{\begin{bmatrix}\widetilde C_1(s)\\\widetilde C_2(s)\end{bmatrix}}_{\mathbf Y(s)=\mathbf X(s)}
-=
-\underbrace{\frac{1}{50s^2+75s+14}
+=\underbrace{\frac{1}{50s^2+75s+14}
 \begin{bmatrix}10s+11&-\frac{75}{7}s-\frac{15}{2}\\8&\frac{150}{7}s\end{bmatrix}}_{\mathbf G_p(s)}
 \underbrace{\begin{bmatrix}\widetilde C_0(s)\\\widetilde F_r(s)\end{bmatrix}}_{\mathbf U(s)}
 }
@@ -1042,8 +1041,7 @@ $$
 \begin{bmatrix}11/14&-15/28\\4/7&0\end{bmatrix}
 \circ
 \begin{bmatrix}0&-28/15\\7/4&77/30\end{bmatrix}
-=
-\boxed{\begin{bmatrix}0&1\\1&0\end{bmatrix}}.
+=\boxed{\begin{bmatrix}0&1\\1&0\end{bmatrix}}.
 $$
 
 ### Work through the case of recycle flow controlling Tank 1 concentration
